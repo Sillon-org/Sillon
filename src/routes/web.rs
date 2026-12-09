@@ -9,6 +9,7 @@ use crate::http::handlers::dev;
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
     route.get("/dev/spotify-sync", dev::spotify_sync);
+    route.get("/dev/slug", dev::slug_test);
 
     route
         .fallback(async || laravel::abort(404))
