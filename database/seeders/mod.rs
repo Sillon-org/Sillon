@@ -1,3 +1,7 @@
+mod sillon;
+
+pub use sillon::sillon;
+
 use laravel::db::seeder;
 use laravel::model::create;
 
@@ -12,6 +16,7 @@ pub async fn database() -> laravel::Result<()> {
         email: "samuelgallianiroyer@gmail.com",
     })
     .await?;
+    sillon().await?;
 
     Ok(())
 }
