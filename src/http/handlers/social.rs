@@ -9,10 +9,7 @@ pub async fn redirect(Params(provider): Params<Provider>) -> laravel::Result<Red
     social::redirect(provider)
 }
 
-pub async fn callback(
-    Params(provider): Params<Provider>,
-    auth: Auth<User>,
-) -> laravel::Result<Redirect> {
+pub async fn callback(Params(provider): Params<Provider>, auth: Auth<User>) -> laravel::Result<Redirect> {
     let profile = match social::user(provider).await {
         Ok(profile) => profile,
         Err(social::Error::Denied) => return Ok(Redirect::to("/")),
@@ -25,17 +22,17 @@ pub async fn callback(
     };
 
     auth.login(&user).remember(true).await?;
-    update!(user { spotify_token: profile.token }).await?;
+    update!(user {
+        spotify_token: profile.token
+    })
+    .await?;
 
     Ok(Redirect::to("/sillon"))
 }
 
 // 1) déjà lié à ce compte Spotify ? 2) sinon, même e-mail qu'un utilisateur existant ?
 async fn find_user(profile: &social::User) -> laravel::Result<Option<User>> {
-    let linked = User::first_where(
-        User::provider.eq("spotify") & User::provider_id.eq(&profile.id),
-    )
-        .await?;
+    let linked = User::first_where(User::provider.eq("spotify") & User::provider_id.eq(&profile.id)).await?;
 
     if linked.is_some() {
         return Ok(linked);
@@ -48,6 +45,10 @@ async fn find_user(profile: &social::User) -> laravel::Result<Option<User>> {
         return Ok(None);
     };
 
-    update!(user { provider: "spotify", provider_id: &profile.id }).await?;
+    update!(user {
+        provider: "spotify",
+        provider_id: &profile.id
+    })
+    .await?;
     Ok(Some(user))
 }

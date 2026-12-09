@@ -18,7 +18,7 @@ jobs:
         runs-on: ubuntu-latest
         services:
             postgres:
-                image: postgres:18-alpine
+                image: postgres:17-alpine
                 env:
                     POSTGRES_PASSWORD: password
                     POSTGRES_DB: laravel
@@ -54,6 +54,9 @@ jobs:
 
             - name: Test
               run: cargo test
+
+            - name: Build release binary
+              run: cargo build --release
 
     frontend:
         name: Frontend

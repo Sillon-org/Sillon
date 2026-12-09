@@ -1,35 +1,80 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-## About Laravel
-
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
-
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-Please review [our security policy](https://github.com/laravel/rust/security/policy) on how to report security vulnerabilities.
-
-## License
-
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 # Sillon
+
+Plateforme de découverte et de partage de musique : découvre des hits et des artistes émergents.
+
+Projet étudiant (ESIEE-IT), en cours de construction.
+
+## Stack
+
+- **Back** : Laravel for Rust (framework en bêta, Axum + Tokio)
+- **Front** : Inertia + React + Tailwind CSS v4, avec rendu serveur (SSR) possible
+- **Base de données** : PostgreSQL 17, lancée avec Docker
+- **Intégration** : API Spotify (derniers titres écoutés d'un utilisateur)
+
+## Prérequis
+
+- [Rust](https://rustup.rs) via rustup, Node.js LTS (la CI utilise Node 24), Git et Docker
+- La commande `laravel` : `curl -fsSL https://laravel.com/install.sh | sh` (puis ouvrir un nouveau terminal)
+
+Détails : [guide d'installation du framework](https://laravel.com/rust/docs/installation).
+
+## Installation
+
+1. Démarrer la base de données :
+
+   docker compose up -d
+
+2. Créer le fichier de configuration :
+
+   cp .env.example .env
+
+   Dans `.env`, renseigner :
+   - `APP_KEY` : clé de chiffrement du projet (voir la doc du framework, section chiffrement)
+   - `SPOTIFY_CLIENT_ID` et `SPOTIFY_CLIENT_SECRET` : à créer sur https://developer.spotify.com/dashboard, avec `http://127.0.0.1:8000/auth/spotify/callback` comme Redirect URI
+
+3. Installer les dépendances du front :
+
+   npm install
+
+4. Créer les tables et les données de démonstration (efface la base existante) :
+
+   laravel migrate:fresh --seed
+
+5. Lancer l'application (serveur, file d'attente et Vite) :
+
+   laravel dev
+
+   Puis ouvrir http://127.0.0.1:8000
+
+## Vérifications
+
+Ce sont les mêmes que la CI GitHub Actions :
+
+    cargo fmt --check
+    cargo clippy --all-targets -- -D warnings
+    cargo test
+    npm run types:check
+    npm run check
+    npm run build
+
+## Rendu serveur (SSR)
+
+Activer `INERTIA_SSR=true` dans `.env`. En développement, Vite s'en charge. En production :
+
+    npm run build:ssr
+    node bootstrap/ssr/app.js
+
+Si le serveur de rendu est arrêté, les pages sont rendues côté navigateur.
+
+## Production
+
+    npm run build
+    cargo run --release
+
+## Secrets
+
+Ne jamais versionner `.env`. Le modèle `.env.example` ne contient aucune valeur secrète.
+
+## Licence et crédits
+
+Basé sur [Laravel for Rust](https://laravel.com/rust/docs), logiciel libre sous licence MIT. Voir `LICENSE.md`.

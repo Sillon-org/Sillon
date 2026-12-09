@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17
+    container_name: sillon-db
+    environment:
+      POSTGRES_USER: sillon
+      POSTGRES_PASSWORD: sillon
+      POSTGRES_DB: sillon
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - sillon-db-data:/var/lib/postgresql/data
+
+volumes:
+  sillon-db-data:

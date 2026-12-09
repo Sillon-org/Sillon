@@ -5,8 +5,12 @@ use serde_json::Value;
 pub struct Spotify;
 
 impl Driver for Spotify {
-    fn authorize_url(&self) -> String { "https://accounts.spotify.com/authorize".to_owned() }
-    fn token_url(&self) -> String { "https://accounts.spotify.com/api/token".to_owned() }
+    fn authorize_url(&self) -> String {
+        "https://accounts.spotify.com/authorize".to_owned()
+    }
+    fn token_url(&self) -> String {
+        "https://accounts.spotify.com/api/token".to_owned()
+    }
 
     fn scopes(&self) -> &[&str] {
         &["user-read-email", "user-read-private", "user-read-recently-played"]
@@ -26,7 +30,10 @@ impl Driver for Spotify {
             nickname: None,
             // verified: true UNIQUEMENT pour l'essai (ton propre compte) :
             // le callback de la doc refuse un e-mail non vérifié.
-            email: user["email"].as_str().map(|a| Email { address: a.to_owned(), verified: true }),
+            email: user["email"].as_str().map(|a| Email {
+                address: a.to_owned(),
+                verified: true,
+            }),
             avatar: None,
             raw: user,
         })

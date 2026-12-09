@@ -1,10 +1,10 @@
-mod user;
-mod playlist;
 mod follow;
+mod playlist;
+mod user;
 
 mod track;
 
-pub use user::{User, UserFactory};
 pub use follow::Follow;
 pub use playlist::Playlist;
 pub use track::Track;
+pub use user::{User, UserFactory};

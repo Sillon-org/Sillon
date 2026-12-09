@@ -3,12 +3,12 @@ use laravel::prelude::*;
 use crate::jobs::FetchRecentPlays;
 use crate::models::{Follow, Playlist, User};
 
-pub async fn spotify_sync(Authenticated(user): Authenticated<User>) -> laravel::Result<String>{
-    FetchRecentPlays { user_id: user.id}.dispatch().await?;
+pub async fn spotify_sync(Authenticated(user): Authenticated<User>) -> laravel::Result<String> {
+    FetchRecentPlays { user_id: user.id }.dispatch().await?;
     Ok("Job envoyé".to_string())
 }
 
-pub async fn slug_test()-> String{
+pub async fn slug_test() -> String {
     slug::slugify("Emergents près de chez toi")
 }
 
@@ -16,10 +16,7 @@ pub async fn schema_check() -> laravel::Result<String> {
     let mut out = String::new();
 
     // Chaque playlist avec son propriétaire et ses titres.
-    let playlists = Playlist::query()
-        .with((Playlist::user, Playlist::tracks))
-        .get()
-        .await?;
+    let playlists = Playlist::query().with((Playlist::user, Playlist::tracks)).get().await?;
     for p in &playlists {
         out += &format!("{} (par {}) : {} titre(s)\n", p.title, p.user.name, p.tracks.len());
     }

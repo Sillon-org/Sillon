@@ -1,10 +1,10 @@
-use laravel::auth::{Authenticatable, RememberToken};
-use laravel::hash::PasswordHash;
-use laravel::model::{create, factory, model, Faker, HasMany, IntoCreate};
-use laravel::time::Timestamp;
-use laravel::auth::social::Token;
-use laravel::crypt::Encrypted;
 use crate::models::Playlist;
+use laravel::auth::social::Token;
+use laravel::auth::{Authenticatable, RememberToken};
+use laravel::crypt::Encrypted;
+use laravel::hash::PasswordHash;
+use laravel::model::{Faker, HasMany, IntoCreate, create, factory, model};
+use laravel::time::Timestamp;
 
 #[model]
 #[derive(Authenticatable)]
@@ -24,7 +24,7 @@ pub struct User {
     #[serde(skip)]
     pub spotify_token: Option<Encrypted<Token>>,
     #[has_many]
-    pub playlists: HasMany<Playlist>
+    pub playlists: HasMany<Playlist>,
 }
 
 #[factory(User)]
