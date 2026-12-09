@@ -2,6 +2,9 @@ use laravel::auth::{Authenticatable, RememberToken};
 use laravel::hash::PasswordHash;
 use laravel::model::{Faker, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
+use laravel::auth::social::Token;
+use laravel::crypt::Encrypted;
+
 
 #[model]
 #[derive(Authenticatable)]
@@ -16,6 +19,10 @@ pub struct User {
     pub remember_token: Option<RememberToken>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+    pub provider: Option<String>,
+    pub provider_id: Option<String>,
+    #[serde(skip)]
+    pub spotify_token: Option<Encrypted<Token>>,
 }
 
 #[factory(User)]
