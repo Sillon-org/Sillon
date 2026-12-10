@@ -27,6 +27,9 @@ pub fn configure() -> ApplicationBuilder {
                     .append(example_middleware);
             });
         })
+        .with_services(|app| {
+            app.social().extend("spotify", |_config| crate::spotify::Spotify);
+        })
 }
 
 pub fn create() -> Application {
